@@ -13,19 +13,19 @@
 <div class="announcement"><span>KEKEHAIRDOS STUDIO NOTES</span><i>—</i><span>RAW VIETNAMESE HAIR</span><i>—</i><span>MADE TO BE WORN YOUR WAY</span></div>
 <header class="header">
   <a class="logo" href="#home" aria-label="Kekehairdos home"><img class="brand-logo" src="assets/kekehairdos-logo.png" alt="Keke Hairdos — Giving you hairdos not donts"></a>
-  <nav class="nav"><a href="#shop">SHOP</a><a href="#builder">BUNDLE BUILDER</a><a href="#why">OUR STANDARD</a><a href="#faq">HELP</a></nav>
+  <nav class="nav"><a href="#shop">SHOP</a><a href="#builder">BUNDLE BUILDER</a><a href="#why">OUR STANDARD</a><a href="#length-guide">LENGTH GUIDE</a><a href="#faq">HELP</a></nav>
   <button class="bag-trigger" id="bagOpen">BAG <b id="bagCount">0</b></button>
   <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
 </header>
-<nav class="mobile-nav" id="mobileNav"><a href="#shop">Shop</a><a href="#builder">Bundle builder</a><a href="#why">Our standard</a><a href="#faq">Help</a></nav>
+<nav class="mobile-nav" id="mobileNav"><a href="#shop">Shop</a><a href="#builder">Bundle builder</a><a href="#why">Our standard</a><a href="#length-guide">Length guide</a><a href="#faq">Help</a></nav>
 <main id="home">
 <section class="hero">
  <div class="hero-photo"></div>
  <div class="hero-shade"></div>
  <div class="hero-content">
-  <p class="eyebrow light">THE KEKEHAIRDOS EDIT</p>
-  <h1>Your hair.<br><em>Your signature.</em></h1>
-  <p>The kind of hair you notice before you know why. Rich movement, considered lengths and a finish that feels like you.</p>
+  <p class="eyebrow light">THE KEKEHAIRDOS CAMPAIGN</p>
+  <h1>Hair that<br><em>holds the room.</em></h1>
+  <p>Raw Vietnamese hair, chosen for its movement, fullness and finish. Find the length and look that feel unmistakably yours.</p>
   <div class="hero-actions"><a class="btn btn-gold" href="#shop">SHOP THE COLLECTION <span>↗</span></a><a class="underlink" href="#builder">BUILD YOUR BUNDLE</a></div>
   <div class="hero-proof"><span>01 / RAW VIETNAMESE</span><i></i><span>02 / DOUBLE DRAWN</span><i></i><span>03 / FULL THROUGH THE ENDS</span></div>
  </div>
@@ -77,9 +77,37 @@
  <div class="deal-note"><span>✧</span><div><strong>Unlock exclusive frontal & closure prices</strong><p>When you purchase 3 or 4 bundles, add a frontal or closure at a special deal price. Savings vary by length and lace type. Please enquire for a confirmed total.</p></div></div>
 </section>
 
-<section class="length-section">
- <div class="length-copy"><p class="eyebrow light">THE RIGHT LENGTH CHANGES EVERYTHING</p><h2>Find your<br><em>perfect length.</em></h2><p>Use the length guide to explore the options available across the collection.</p><label for="lengthSlider">YOUR SELECTED LENGTH <strong id="lengthValue">20 inches</strong></label><input id="lengthSlider" type="range" min="12" max="30" step="2" value="20"><div class="length-scale"><span>12"</span><span>20"</span><span>30"</span></div><a class="underlink" href="#builder">CHOOSE THIS LENGTH ↗</a></div>
- <div class="length-visual"><div class="length-silhouette"><div class="hair-shape" id="hairShape"></div><div class="model-neck"></div><div class="length-line" id="lengthLine"></div></div><div class="length-caption">LENGTH IS A GUIDE · FINAL APPEARANCE VARIES BY HEIGHT AND TEXTURE</div></div>
+<section class="length-section" id="length-guide">
+ <div class="length-copy">
+  <p class="eyebrow light">THE KEKEHAIRDOS LENGTH GUIDE</p>
+  <h2>See where<br><em>your length falls.</em></h2>
+  <p>Move the slider to compare lengths on a model. The guide gives a visual indication of where each length may fall; your height, proportions and texture will affect the finished look.</p>
+  <div class="length-readout"><span>SELECTED LENGTH</span><strong id="lengthValue">20 inches</strong></div>
+  <input id="lengthSlider" type="range" min="12" max="30" step="2" value="20" aria-label="Select hair length from 12 to 30 inches">
+  <div class="length-ticks"><span>12"</span><span>16"</span><span>20"</span><span>24"</span><span>28"</span><span>30"</span></div>
+  <div class="length-landmark" id="lengthLandmark">Around the waist</div>
+  <a class="underlink" id="lengthChoose" href="#builder">CHOOSE 20 INCHES ↗</a>
+ </div>
+ <div class="length-visual">
+  <div class="length-visual-top"><span>THE LENGTH STUDY</span><span>12—30 IN</span></div>
+  <div class="length-stage">
+   <div class="length-model" id="lengthModel" data-length="20">
+    <div class="model-body"></div>
+    <div class="model-neck"></div>
+    <div class="model-head"></div>
+    <div class="model-hair" id="hairShape"><i></i><i></i><i></i></div>
+   </div>
+   <div class="length-markers" aria-hidden="true">
+    <span data-mark="12">12" <small>SHOULDER</small></span>
+    <span data-mark="16">16" <small>BUST</small></span>
+    <span data-mark="20" class="active">20" <small>WAIST</small></span>
+    <span data-mark="24">24" <small>HIP</small></span>
+    <span data-mark="28">28" <small>THIGH</small></span>
+    <span data-mark="30">30" <small>LOWER THIGH</small></span>
+   </div>
+  </div>
+  <div class="length-caption">ILLUSTRATIVE LENGTH PLACEMENT · ACTUAL RESULTS VARY BY HEIGHT & TEXTURE</div>
+ </div>
 </section>
 
 <section class="quiz-section section" id="find-your-hair">
@@ -88,7 +116,7 @@
 </section>
 
 <section class="gallery-section">
- <div class="gallery-heading"><p class="eyebrow light">THE KEKEHAIRDOS LOOK</p><h2>Made to turn heads.</h2><p>Discover your next look and make it your own.</p></div>
+ <div class="gallery-heading"><p class="eyebrow light">THE KEKEHAIRDOS CAMPAIGN</p><h2>A closer look at the finish.</h2><p>Three ways to wear it. One standard of finish.</p></div>
  <div class="gallery-grid"><div class="gallery-img g1"></div><div class="gallery-img g2"></div><div class="gallery-img g3"></div></div>
 </section>
 
@@ -101,7 +129,6 @@
 </main>
 <footer><a class="logo footer-logo" href="#home"><img class="brand-logo" src="assets/kekehairdos-logo.png" alt="Keke Hairdos — Giving you hairdos not donts"></a><p>Luxury hair. Your signature look.</p><div><a href="#shop">SHOP</a><a href="#builder">BUNDLE BUILDER</a><a href="#faq">FAQ</a></div><small>© <span id="year"></span> KEKEHAIRDOS. ALL RIGHTS RESERVED.</small></footer>
 
-<div class="cursor-wig" id="wigCursor" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M13 37c-5-7-3-18 4-24 5-5 11-6 15-3 6-5 17-1 20 7 4 9 1 17-3 21-1-8-4-12-9-14-7 8-17 10-27 13Z" fill="#2b1b14" stroke="#d9b58f" stroke-width="2"/><path d="M17 36c1 13 5 19 15 19s14-6 15-19" fill="#4b2d20" stroke="#d9b58f" stroke-width="2"/><path d="M24 15c-4 6-4 12-2 17M33 11c-2 8-1 13 2 18M43 15c3 5 4 10 3 15" fill="none" stroke="#b98b65" stroke-width="2" stroke-linecap="round"/></svg></div>
 <div class="backdrop" id="backdrop"></div><aside class="bag-drawer" id="bagDrawer" aria-hidden="true"><div class="drawer-top"><h2>Your enquiry bag</h2><button id="bagClose" aria-label="Close bag">×</button></div><p class="drawer-sub">Your selected Kekehairdos pieces.</p><ul id="bagItems"></ul><div class="drawer-total"><span>Bundle subtotal</span><strong id="bagTotal">£0</strong></div><p class="drawer-disclaimer">Any discounted lace add-on price is confirmed by Kekehairdos. No payment is taken here.</p><a class="btn btn-dark full" id="emailOrder" href="mailto:">SEND ENQUIRY ↗</a></aside>
 <script src="js/main.js"></script>
 </body></html>
