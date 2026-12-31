@@ -32,7 +32,17 @@ const lengthMap={
 function updateLength(){
  const v=Number(slider.value),info=lengthMap[v]||lengthMap[20];
  $('#lengthValue').textContent=v+' inches';
- const markerTop={12:34,14:39,16:44,18:49,20:54,22:59,24:64,26:69,28:74,30:79};$('#photoLengthLine').style.top=(markerTop[v]||54)+'%';
+ const photoIndex = v<=14 ? 1 : v<=18 ? 2 : v<=22 ? 3 : v<=26 ? 4 : v<=28 ? 5 : 6;
+ const photo = $('#lengthPerson');
+ const nextPhoto = 'assets/length-'+photoIndex+'.jpg';
+ if (!photo.src.endsWith('/'+nextPhoto)) {
+   photo.classList.add('is-changing');
+   const preload = new Image();
+   preload.onload = () => { photo.src = nextPhoto; photo.classList.remove('is-changing'); };
+   preload.onerror = () => photo.classList.remove('is-changing');
+   preload.src = nextPhoto;
+ }
+ photo.alt = 'Back view of a Black woman modelling approximately '+v+' inches of straight hair';
  $('#lengthModel').dataset.length=v;
  $('#lengthLandmark').textContent=info.landmark;
  $('#lengthChoose').textContent='CHOOSE '+v+' INCHES ↗';
