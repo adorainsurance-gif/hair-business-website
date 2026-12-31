@@ -265,3 +265,21 @@ footer .brand-logo{display:block;width:100%!important;height:auto!important;max-
 .length-ruler button.active:before{width:15px;height:2px;background:#e2bd98}
 .length-caption{padding:0 10px}
 @media(max-width:650px){.length-stage{grid-template-columns:minmax(0,1fr) 90px!important;gap:10px!important;inset:55px 14px 45px!important}.length-photo img{min-height:410px}.length-ruler button b{font-size:15px}.length-ruler button small{font-size:5px}.length-ruler button{padding-left:12px}}
+
+/* FINAL FIX: use the complete logo asset at its natural landscape ratio. */
+.header{height:104px!important;min-height:104px!important;padding-left:5%!important;padding-right:5%!important;gap:24px!important}
+.header .logo{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex:0 0 300px!important;width:300px!important;height:96px!important;min-width:0!important;max-width:300px!important;overflow:visible!important}
+.header .brand-logo{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:left center!important}
+.header .nav{flex:1 1 auto!important;justify-content:center!important;gap:clamp(12px,2vw,28px)!important;white-space:nowrap!important}
+.header .bag-trigger{flex:0 0 auto!important;white-space:nowrap!important}
+footer .logo{display:flex!important;width:300px!important;height:100px!important;min-height:0!important;overflow:visible!important}
+footer .brand-logo{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;object-position:left center!important}
+@media(max-width:1050px){.header{gap:12px!important}.header .logo{flex-basis:235px!important;width:235px!important;height:82px!important}.header .nav{gap:11px!important}.header .nav a{font-size:6px!important;letter-spacing:1.2px!important}}
+@media(max-width:650px){.header{height:88px!important;min-height:88px!important;padding:0 5%!important}.header .logo{flex:0 0 205px!important;width:205px!important;height:78px!important}.header .nav{display:none!important}.menu-toggle{display:block!important;margin-left:auto!important}.header .bag-trigger{font-size:6px!important}}
+/* Actual photographic length states: each selection loads its own model photograph. */
+.length-photo{background:#a98267!important}
+.length-photo img{display:block!important;width:100%!important;height:100%!important;min-height:480px!important;object-fit:cover!important;object-position:center top!important;opacity:1;transition:opacity .18s ease!important}
+.length-photo img.is-changing{opacity:.25}
+.length-ruler button.active{background:#6f4a2f!important;border-radius:3px;padding-right:8px!important;color:#fff1dc!important}
+.length-ruler button.active:before{background:#e9bd82!important;width:15px!important}
+@media(max-width:650px){.length-photo img{min-height:410px!important}}
