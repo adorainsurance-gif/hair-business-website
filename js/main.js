@@ -36,7 +36,7 @@ function updateLength(){
  $('#lengthModel').dataset.length=v;
  $('#lengthLandmark').textContent=info.landmark;
  $('#lengthChoose').textContent='CHOOSE '+v+' INCHES ↗';
- document.querySelectorAll('.length-markers [data-mark]').forEach(el=>el.classList.toggle('active',Number(el.dataset.mark)===v));
+ const markerValues=[...document.querySelectorAll('.length-markers [data-mark]')];const nearest=markerValues.reduce((best,el)=>Math.abs(Number(el.dataset.mark)-v)<Math.abs(Number(best.dataset.mark)-v)?el:best,markerValues[0]);markerValues.forEach(el=>el.classList.toggle('active',el===nearest));
  const bundleOption=[...lengthSel.options].find(o=>Number(o.value)===v);
  if(bundleOption) lengthSel.value=String(v);
  updateBuilder();
