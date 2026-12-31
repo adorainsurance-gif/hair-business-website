@@ -224,3 +224,21 @@ footer .logo{width:255px;height:70px}
 .length-caption{position:absolute;bottom:22px;left:18px;right:18px;text-align:center;font-size:6px;letter-spacing:1.4px;color:#cbb49d}
 @media(max-width:900px){.length-section{grid-template-columns:1fr}.length-copy{padding:76px 8%}.length-visual{min-height:610px}}
 @media(max-width:650px){.length-copy{padding:76px 7%}.length-visual{min-height:560px}.length-stage{inset:55px 15px 45px}.length-model{transform:scale(.86);transform-origin:center center}.length-markers{right:-4px}.length-markers span{font-size:7px}.length-markers small{font-size:5px}.gallery-grid{height:auto;grid-template-columns:1fr 1fr}.gallery-img{height:245px}.gallery-img:first-child{grid-column:1/-1;height:290px}}
+
+/* Real-person hair length visual */
+.length-visual{background:#4b3428}
+.length-stage{inset:58px 35px 48px}
+.length-model.real-length-model{position:relative;width:min(100%,430px);height:100%;min-height:490px;overflow:hidden;border-radius:2px;background:#6a4b39;box-shadow:0 18px 55px #140b0755}
+.real-length-model img{display:block;width:100%;height:100%;min-height:490px;object-fit:cover;object-position:center 24%;filter:saturate(.92);transition:object-position .25s ease,transform .25s ease}
+.photo-length-line{position:absolute;left:10%;right:10%;top:61%;border-top:1px solid #f2d9b7cc;box-shadow:0 1px 5px #1b100a66;transition:top .25s ease}
+.photo-length-line:after{content:"HAIR LENGTH";position:absolute;right:0;top:5px;padding:4px 6px;background:#24170fd9;color:#f6e5d2;font-size:6px;letter-spacing:1.2px}
+.length-markers{background:linear-gradient(90deg,#2a1a12aa,#2a1a1244);padding:12px 8px;border-radius:2px}
+.length-markers span{color:#f6e5d2;text-shadow:0 1px 4px #1b100a}
+.length-markers span.active{color:#fff}
+@media(max-width:650px){.length-stage{inset:55px 14px 45px}.length-model.real-length-model{min-height:420px;width:calc(100% - 70px)}.real-length-model img{min-height:420px}}
+/* Keep the complete supplied logo visible at all breakpoints. */
+.header .logo{width:clamp(150px,18vw,205px);height:58px;min-width:0;overflow:visible;flex:0 1 auto}
+.header .brand-logo{width:100%;height:auto;max-height:48px;object-fit:contain;object-position:center left}
+footer .logo{width:245px;height:auto;min-height:52px;overflow:visible}
+footer .brand-logo{width:100%;height:auto;max-height:64px;object-fit:contain;object-position:left center}
+@media(max-width:650px){.header .logo{width:155px;height:54px}.header .brand-logo{max-height:44px}.footer-logo{width:210px;height:auto}}
