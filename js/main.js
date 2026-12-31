@@ -16,9 +16,34 @@ $('#addBundle').addEventListener('click',()=>{let len=Number(lengthSel.value),la
 function openBag(){$('#bagDrawer').classList.add('open');$('#backdrop').classList.add('open');$('#bagDrawer').setAttribute('aria-hidden','false')}function closeBag(){$('#bagDrawer').classList.remove('open');$('#backdrop').classList.remove('open');$('#bagDrawer').setAttribute('aria-hidden','true')}
 $('#bagOpen').onclick=openBag;$('#bagClose').onclick=closeBag;$('#backdrop').onclick=closeBag;
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.product-card').forEach(card=>card.style.display=b.dataset.filter==='all'||card.dataset.category===b.dataset.filter?'':'none')}));
-const slider=$('#lengthSlider');function updateLength(){let v=Number(slider.value);$('#lengthValue').textContent=v+' inches';$('#hairShape').style.height=(230+(v-12)*10)+'px';$('#lengthLine').style.top=(295+(v-12)*10)+'px'}slider.addEventListener('input',updateLength);updateLength();
+const slider=$('#lengthSlider');
+const lengthMap={
+ 12:{height:170,landmark:'Around the shoulders'},
+ 14:{height:200,landmark:'Just below the shoulders'},
+ 16:{height:230,landmark:'Around the bust'},
+ 18:{height:260,landmark:'Below the bust'},
+ 20:{height:290,landmark:'Around the waist'},
+ 22:{height:320,landmark:'Below the waist'},
+ 24:{height:350,landmark:'Around the hips'},
+ 26:{height:380,landmark:'Below the hips'},
+ 28:{height:410,landmark:'Around the upper thigh'},
+ 30:{height:430,landmark:'Towards the lower thigh'}
+};
+function updateLength(){
+ const v=Number(slider.value),info=lengthMap[v]||lengthMap[20];
+ $('#lengthValue').textContent=v+' inches';
+ $('#hairShape').style.setProperty('--hair-height',info.height+'px');
+ $('#lengthModel').dataset.length=v;
+ $('#lengthLandmark').textContent=info.landmark;
+ $('#lengthChoose').textContent='CHOOSE '+v+' INCHES ↗';
+ document.querySelectorAll('.length-markers [data-mark]').forEach(el=>el.classList.toggle('active',Number(el.dataset.mark)===v));
+ const bundleOption=[...lengthSel.options].find(o=>Number(o.value)===v);
+ if(bundleOption) lengthSel.value=String(v);
+ updateBuilder();
+}
+slider.addEventListener('input',updateLength);
+updateLength();
 const questions=[{q:'What kind of finish are you looking for?',a:[['A full, natural look','bundle'],['A seamless frontal finish','frontal'],['A classic closure finish','closure']]},{q:'How much volume would you like?',a:[['Natural fullness','3'],['Extra fullness and volume','4']]},{q:'What length are you considering?',a:[['Short to mid length · 12–18 inches','short'],['Long · 20–24 inches','long'],['Extra long · 26–30 inches','extra']]}];let qi=0,answers=[];function showQuestion(){let q=questions[qi];$('#quizStep').textContent='QUESTION 0'+(qi+1)+' / 03';$('#quizBar').style.width=((qi+1)/3*100)+'%';$('#quizQuestion').textContent=q.q;$('#quizOptions').innerHTML='';q.a.forEach(([label,val])=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>{answers.push(val);qi++;if(qi<3)showQuestion();else showResult()};$('#quizOptions').append(b)});$('#quizResult').classList.add('hidden');$('#quizReset').classList.add('hidden');$('#quizOptions').classList.remove('hidden')}function showResult(){let kind=answers[0],count=answers[1],len=answers[2];let rec=kind==='bundle'?'Raw Vietnamese bundles':kind==='frontal'?'13×6 or 13×4 HD frontal with bundles':'A 7×7, 6×6 or 5×5 HD closure with bundles';let length=len==='short'?'12–18 inches':len==='long'?'20–24 inches':'26–30 inches';$('#quizQuestion').textContent='Your Kekehairdos starting point';$('#quizOptions').classList.add('hidden');$('#quizResult').classList.remove('hidden');$('#quizResult').innerHTML='<strong>'+rec+'</strong><br>Explore '+length+' and consider the '+(count==='3'?'3':'4')+' bundle deal for '+(count==='3'?'a full, natural look.':'extra fullness and volume.')+' Use the bundle builder to check the exact price.';$('#quizReset').classList.remove('hidden')}$('#quizReset').onclick=()=>{qi=0;answers=[];showQuestion()};showQuestion();
 $('#menuToggle').onclick=()=>$('#mobileNav').classList.toggle('open');document.querySelectorAll('#mobileNav a').forEach(a=>a.addEventListener('click',()=>$('#mobileNav').classList.remove('open')));
 $('#year').textContent=new Date().getFullYear();
-const cursor=$('#wigCursor');if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){document.body.classList.add('custom-cursor');window.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});document.querySelectorAll('a,button,select,input,summary').forEach(el=>{el.addEventListener('mouseenter',()=>cursor.style.transform='translate(-50%,-50%) scale(1.22) rotate(-8deg)');el.addEventListener('mouseleave',()=>cursor.style.transform='translate(-50%,-50%) scale(1) rotate(0)')})}
 fillLengths();
