@@ -12,7 +12,7 @@
 <body>
 <div class="announcement"><span>KEKEHAIRDOS STUDIO NOTES</span><i>—</i><span>RAW VIETNAMESE HAIR</span><i>—</i><span>MADE TO BE WORN YOUR WAY</span></div>
 <header class="header">
-  <a class="logo" href="#home" aria-label="Kekehairdos home"><img class="brand-logo" src="assets/kekehairdos-logo.png" alt="Keke Hairdos — Giving you hairdos not donts"></a>
+  <a class="logo" href="#home" aria-label="Kekehairdos home"><img class="brand-logo" src="assets/kekehairdos-logo-framed.svg" alt="Keke Hairdos — Giving you hairdos not donts"></a>
   <nav class="nav"><a href="#shop">SHOP</a><a href="#builder">BUNDLE BUILDER</a><a href="#why">OUR STANDARD</a><a href="#length-guide">LENGTH GUIDE</a><a href="#faq">HELP</a></nav>
   <button class="bag-trigger" id="bagOpen">BAG <b id="bagCount">0</b></button>
   <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
@@ -91,20 +91,21 @@
  <div class="length-visual">
   <div class="length-visual-top"><span>THE LENGTH STUDY</span><span>12—30 IN</span></div>
   <div class="length-stage">
-   <div class="length-model real-length-model" id="lengthModel" data-length="20">
-    <img id="lengthPerson" src="assets/editorial-straight.jpg" alt="Model wearing long, sleek black hair to demonstrate hair length" loading="lazy">
-    <span class="photo-length-line" id="photoLengthLine" aria-hidden="true"></span>
-   </div>
-   <div class="length-markers" aria-hidden="true">
-    <span data-mark="12">12" <small>SHOULDER</small></span>
-    <span data-mark="16">16" <small>BUST</small></span>
-    <span data-mark="20" class="active">20" <small>WAIST</small></span>
-    <span data-mark="24">24" <small>HIP</small></span>
-    <span data-mark="28">28" <small>THIGH</small></span>
-    <span data-mark="30">30" <small>LOWER THIGH</small></span>
+   <figure class="length-photo" id="lengthModel">
+    <img id="lengthPerson" src="assets/editorial-straight.jpg" alt="Black woman with sleek straight hair, shown as a photographic reference for hair length" loading="lazy">
+    <figcaption>STRAIGHT / CENTRE PART</figcaption>
+   </figure>
+   <div class="length-ruler" aria-label="Approximate hair length reference">
+    <span class="ruler-line"></span>
+    <button type="button" data-mark="12"><b>12"</b><small>SHOULDER</small></button>
+    <button type="button" data-mark="16"><b>16"</b><small>BUST</small></button>
+    <button type="button" data-mark="20" class="active"><b>20"</b><small>WAIST</small></button>
+    <button type="button" data-mark="24"><b>24"</b><small>HIP</small></button>
+    <button type="button" data-mark="28"><b>28"</b><small>UPPER THIGH</small></button>
+    <button type="button" data-mark="30"><b>30"</b><small>LOWER THIGH</small></button>
    </div>
   </div>
-  <div class="length-caption">ILLUSTRATIVE LENGTH PLACEMENT · ACTUAL RESULTS VARY BY HEIGHT & TEXTURE</div>
+  <div class="length-caption">PHOTO REFERENCE IS ILLUSTRATIVE · FINISHED LENGTH VARIES WITH HEIGHT, INSTALLATION & TEXTURE</div>
  </div>
 </section>
 
@@ -125,7 +126,7 @@
  <details><summary>How do I place an order?</summary><p>This website is currently a design prototype. Use the enquiry bag to prepare your selection and contact Kekehairdos to confirm availability, delivery and payment arrangements.</p></details>
 </section>
 </main>
-<footer><a class="logo footer-logo" href="#home"><img class="brand-logo" src="assets/kekehairdos-logo.png" alt="Keke Hairdos — Giving you hairdos not donts"></a><p>Luxury hair. Your signature look.</p><div><a href="#shop">SHOP</a><a href="#builder">BUNDLE BUILDER</a><a href="#faq">FAQ</a></div><small>© <span id="year"></span> KEKEHAIRDOS. ALL RIGHTS RESERVED.</small></footer>
+<footer><a class="logo footer-logo" href="#home"><img class="brand-logo" src="assets/kekehairdos-logo-framed.svg" alt="Keke Hairdos — Giving you hairdos not donts"></a><p>Luxury hair. Your signature look.</p><div><a href="#shop">SHOP</a><a href="#builder">BUNDLE BUILDER</a><a href="#faq">FAQ</a></div><small>© <span id="year"></span> KEKEHAIRDOS. ALL RIGHTS RESERVED.</small></footer>
 
 <div class="backdrop" id="backdrop"></div><aside class="bag-drawer" id="bagDrawer" aria-hidden="true"><div class="drawer-top"><h2>Your enquiry bag</h2><button id="bagClose" aria-label="Close bag">×</button></div><p class="drawer-sub">Your selected Kekehairdos pieces.</p><ul id="bagItems"></ul><div class="drawer-total"><span>Bundle subtotal</span><strong id="bagTotal">£0</strong></div><p class="drawer-disclaimer">Any discounted lace add-on price is confirmed by Kekehairdos. No payment is taken here.</p><a class="btn btn-dark full" id="emailOrder" href="mailto:">SEND ENQUIRY ↗</a></aside>
 <script src="js/main.js"></script>
